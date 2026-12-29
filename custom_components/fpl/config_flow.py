@@ -6,6 +6,11 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 from homeassistant.core import callback
 
 from homeassistant.const import CONF_USERNAME, CONF_PASSWORD, CONF_NAME
@@ -133,7 +138,9 @@ class FplFlowHandler(config_entries.ConfigFlow, domain=DOMAIN):
 
         data_schema = OrderedDict()
         data_schema[vol.Required(CONF_USERNAME, default=username)] = str
-        data_schema[vol.Required(CONF_PASSWORD, default=password)] = str
+        data_schema[vol.Required(CONF_PASSWORD, default=password)] = TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        )
         data_schema[vol.Optional(CONF_ACCOUNT_NUMBER, default=account_number)] = str
 
         return self.async_show_form(

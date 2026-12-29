@@ -12,8 +12,6 @@
   "documentation": "https://github.com/dotKrad/hass-fpl",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/dotKrad/hass-fpl/issues",
-  "requirements": [
-    "integrationhelper"
-  ],
+  "requirements": [],
   "version": "1.1.5"
 }
